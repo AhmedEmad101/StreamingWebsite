@@ -1,0 +1,22 @@
+{
+  "name": "streaming-website",
+  "version": "1.0.0",
+  "description": "Real-time video streaming platform with Socket.IO and WebRTC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "streaming",
+    "socket.io",
+    "webrtc",
+    "video"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  }
+}

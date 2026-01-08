@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البث المباشر - StreamHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🎥 StreamHub</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/">الرئيسية</a></li>
+                    <li><a href="/broadcast.html">ابدأ البث</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 2rem;">البث المباشر</h1>
+
+        <div id="status-container"></div>
+
+        <div class="video-container">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="video-overlay">
+                <div class="live-badge" id="live-badge" style="display: none;">
+                    <span class="live-indicator"></span>
+                    مباشر
+                </div>
+                <div class="viewer-count" id="viewer-count">
+                    👥 <span id="viewer-count-number">0</span> مشاهد
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h2>التحكم في البث</h2>
+            <div class="control-group">
+                <input type="text" id="broadcaster-name" class="chat-input" placeholder="اسمك (اختياري)"
+                    style="max-width: 300px;">
+                <button id="start-btn" class="btn btn-success">ابدأ البث</button>
+                <button id="stop-btn" class="btn btn-danger" style="display: none;">إيقاف البث</button>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">💬 الدردشة المباشرة</div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="status status-info">ابدأ البث لتفعيل الدردشة</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="اكتب رسالة..." disabled>
+                <button id="send-btn" class="btn btn-primary" disabled>إرسال</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="broadcast.js"></script>
+</body>
+
+</html>
